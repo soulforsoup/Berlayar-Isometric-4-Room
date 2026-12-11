@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Explore the furnished Berlayar C1A Type 1(H) apartment in interactive 3D.">
+  <title>Berlayar C1A — Apartment Explorer</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark">
+      <div class="brand-icon" data-icon="brand"></div>
+      <div><strong>BERLAYAR</strong><span>C1A · TYPE 1(H)</span></div>
+    </div>
+    <div class="mast-meta"><span class="live-dot"></span> Interactive floor plan</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Apartment details and room navigation">
+      <div class="intro">
+        <div class="eyebrow">THE RESIDENCE</div>
+        <h1>Apartment<br> Explorer</h1>
+        <p>A furnished walkthrough of the 4-room layout at Berlayar C1A.</p>
+      </div>
+      <div class="metrics">
+        <div><strong>90 <small>m²</small></strong><span>FLOOR AREA</span></div>
+        <div><strong>03</strong><span>BEDROOMS</span></div>
+        <div><strong>02</strong><span>BATHS</span></div>
+      </div>
+      <div class="rooms-heading">EXPLORE BY ROOM</div>
+      <nav id="room-list" aria-label="Rooms"></nav>
+      <div class="palette">
+        <div class="eyebrow">MATERIAL PALETTE</div>
+        <div class="swatches" aria-label="Pale oak, cream linen, walnut and muted olive">
+          <span title="Pale oak" style="--swatch:#c29c73"></span><span title="Cream linen" style="--swatch:#e6dac7"></span><span title="Walnut" style="--swatch:#674832"></span><span title="Muted olive" style="--swatch:#777459"></span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace" aria-label="Interactive floor plan">
+      <div class="viewer-head">
+        <div><div class="eyebrow">FLOOR PLAN</div><h2 id="view-title">Entire apartment</h2></div>
+        <div class="segmented" role="group" aria-label="Camera view">
+          <button type="button" data-view="iso" aria-pressed="true"><span data-icon="cube"></span> Isometric</button>
+          <button type="button" data-view="plan" aria-pressed="false"><span data-icon="plan"></span> Top view</button>
+        </div>
+      </div>
+      <div id="viewer" tabindex="0" aria-label="3D apartment. Use arrow keys to rotate, plus or minus to zoom, and Home to reset." aria-describedby="interaction-hint">
+        <div id="scene"></div>
+        <div id="room-markers" aria-label="Rooms in model"></div>
+        <div class="view-badge"><span class="live-dot"></span><span id="view-badge-text">3D CUTAWAY</span></div>
+        <div class="tool-stack" role="group" aria-label="Camera controls">
+          <button type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+          <button type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+          <button type="button" id="reset" title="Reset camera" aria-label="Reset camera" data-icon="reset"></button>
+        </div>
+        <div id="interaction-hint" class="hint"><span data-icon="mouse"></span><span id="hint-text">Drag to orbit · Scroll to zoom</span></div>
+        <div id="scene-status" role="status">Loading 3D model…</div>
+      </div>
+      <div class="viewer-foot">
+        <div id="room-summary" aria-live="polite">3 bedrooms · 2 baths · 86 m² internal area</div>
+        <div class="viewer-options" role="group" aria-label="Display options">
+          <button type="button" id="labels-toggle" class="option" aria-pressed="true"><span data-icon="tag"></span> Labels</button>
+          <button type="button" id="walls-toggle" class="option" aria-pressed="false"><span data-icon="walls"></span> Full walls</button>
+        </div>
+      </div>
+      <footer>Berlayar C1A <span>·</span> Type 1(H) <span>·</span> Approximate 3D interpretation</footer>
+    </section>
+  </main>
+</body>
+</html>
